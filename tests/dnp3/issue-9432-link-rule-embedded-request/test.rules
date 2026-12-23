@@ -1,0 +1,17 @@
+# One rule per flow, told apart by the master's address.
+
+# Flow 1: the Direct Operate request sent as a plain frame. Should match.
+alert dnp3 10.0.0.1 any -> any 20000 (msg:"DNP3 Direct Operate, plain frame"; \
+      dnp3_func:direct_operate; sid:1; rev:1;)
+
+# Flow 2: the same request inside the user data of a valid frame. Should not match.
+alert dnp3 10.0.1.1 any -> any 20000 (msg:"DNP3 Direct Operate, inside a valid frame"; \
+      dnp3_func:direct_operate; sid:2; rev:1;)
+
+# Flow 3: the same request behind a header with FCV set on unconfirmed user data. Should match.
+alert dnp3 10.0.2.1 any -> any 20000 (msg:"DNP3 Direct Operate, behind a header with a wrong FCV"; \
+      dnp3_func:direct_operate; sid:3; rev:1;)
+
+# Flow 4: the same request behind a header with an undefined primary function code. Should match.
+alert dnp3 10.0.3.1 any -> any 20000 (msg:"DNP3 Direct Operate, behind a header with an undefined function code"; \
+      dnp3_func:direct_operate; sid:4; rev:1;)

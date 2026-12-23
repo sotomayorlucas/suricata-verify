@@ -1,0 +1,31 @@
+# Checks 3 and 4 fail without the change for ticket 9432 (link-layer rules
+# checked when the header is read).
+
+requires:
+  min-version: 9.0.0
+
+checks:
+  # Flow 1: plain Direct Operate is seen.
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 1
+  # Flow 2: a valid outer frame is one Read; nothing inside it is a request.
+  - filter:
+      count: 0
+      match:
+        event_type: alert
+        alert.signature_id: 2
+  # Flow 3: the request behind a header with a wrong FCV is seen.
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 3
+  # Flow 4: the request behind a header with an undefined function code is seen.
+  - filter:
+      count: 1
+      match:
+        event_type: alert
+        alert.signature_id: 4
